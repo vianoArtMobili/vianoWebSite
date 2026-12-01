@@ -665,7 +665,7 @@
 			var $filter=$('.filter-btns');
 	
 			$container.isotope({
-				filter:'*',
+				filter: $filter.find('li.active').attr('data-filter') || '*',
 				 masonry: {
 					columnWidth : '.masonry-item.small-column'
 				 },
@@ -818,3 +818,4 @@
 	
 
 })(window.jQuery);
+
