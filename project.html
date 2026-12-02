@@ -32,6 +32,26 @@
 <link rel="stylesheet" href="assets/css/elpath.css">
 <link rel="stylesheet" href="assets/css/responsive.css">
 
+<style>
+        .portfolio-browser { max-width: 1240px; margin-inline: auto; display: flex; flex-direction: column; }
+        .portfolio-tabs { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 16px; }
+        .project-page-section .filters .portfolio-tabs li { margin: 0; }
+        .portfolio-tabs button { font: inherit; background: transparent; padding: 7px 10px; color: white; cursor: pointer; }
+        .portfolio-tabs button[aria-pressed="true"] { color: #cbb899; box-shadow: inset 0 -2px #cbb899; }
+        .portfolio-browser [hidden] { display: none !important; }
+        .portfolio-browser .items-container { order: 2; }
+        .portfolio-browser .viano-video-showcase { order: 1; }
+        .portfolio-browser.category-selected .viano-video-showcase { order: 3; }
+        .portfolio-browser > .centred:not(.filters) { order: 4; }
+        @media (min-width: 768px) {
+            .portfolio-browser .image-box > a:first-child:has(img) { height: clamp(185px, 30vh, 300px); overflow: hidden; aspect-ratio: auto; }
+            .portfolio-browser .viano-project .image-box img { width: 100%; height: 100%; object-fit: cover; object-position: center 57%; }
+            .portfolio-browser .viano-video-showcase { padding: 24px 20px 0; margin-bottom: 32px; }
+        }
+        @media (min-width: 992px) {
+            .portfolio-browser .viano-video-showcase .row > div { flex: 0 0 25%; max-width: 25%; }
+        }
+    </style>
 </head>
 
 
@@ -261,27 +281,17 @@
                 <div class="sec-title centred">
                     <h2><span>Viziuni</span> Transformate în <br /><span> Realitate</span></h2>
                 </div>
-                <div class="sortable-masonry">
+                <div class="portfolio-browser">
                     <div class="filters centred">
-                        <ul class="filter-tabs filter-btns clearfix">
-                            <li class="active filter" data-role="button" data-filter=".all">Toate</li>
-                            <li class="filter" data-role="button" data-filter=".living">Living</li>
-                            <li class="filter" data-role="button" data-filter=".dormitor">Dormitor</li>
-                            <li class="filter" data-role="button" data-filter=".bucatarie">Bucătării</li>
-                            <li class="filter" data-role="button" data-filter=".hol">Hol</li>
-                            <li class="filter" data-role="button" data-filter=".baie">Baie</li>
-                            <li class="filter" data-role="button" data-filter=".cabinet">Cabinet</li>
+                        <ul class="filter-tabs portfolio-tabs">
+                            <li><button type="button" data-category="all" aria-pressed="true">Toate</button></li>
+                            <li><button type="button" data-category="living" aria-pressed="false">Living</button></li>
+                            <li><button type="button" data-category="dormitor" aria-pressed="false">Dormitor</button></li>
+                            <li><button type="button" data-category="bucatarie" aria-pressed="false">Bucătării</button></li>
+                            <li><button type="button" data-category="hol" aria-pressed="false">Hol</button></li>
+                            <li><button type="button" data-category="baie" aria-pressed="false">Baie</button></li>
+                            <li><button type="button" data-category="cabinet" aria-pressed="false">Cabinet</button></li>
                         </ul>
-                    </div>
-                    <div class="centred all living dormitor bucatarie hol">
-                        <div class="project-block-two">
-                            <div class="inner-box">
-                                <!-- <figure class="image-box" style="display: flex; justify-content: center;"> -->
-                                <figure class="image-box">
-                                    <a href="https://www.facebook.com/profile.php?id=100042064516905&sk=photos" class="theme-btn btn-one" target="_blank">Vezi toate proiectele</a>
-                                </figure>
-                            </div>
-                        </div>
                     </div>
                     <section class="viano-video-showcase" aria-labelledby="tururi-video-title">
                         <div class="viano-video-showcase-heading">
@@ -765,6 +775,16 @@
                             </div>
                         </div>
                     </div>
+                    <div class="centred all living dormitor bucatarie hol">
+                        <div class="project-block-two">
+                            <div class="inner-box">
+                                <!-- <figure class="image-box" style="display: flex; justify-content: center;"> -->
+                                <figure class="image-box">
+                                    <a href="https://www.facebook.com/profile.php?id=100042064516905&sk=photos" class="theme-btn btn-one" target="_blank">Vezi toate proiectele</a>
+                                </figure>
+                            </div>
+                        </div>
+                    </div>
                 </div>
             </div>
         </section>
@@ -947,6 +967,22 @@
     <!-- main-js -->
     <script src="assets/js/script.js"></script>
 
+<script>
+        (() => {
+            const gallery = document.querySelector('.portfolio-browser');
+            const buttons = gallery.querySelectorAll('[data-category]');
+            const cards = gallery.querySelectorAll('.items-container > .masonry-item');
+            const tours = gallery.querySelector('.viano-video-showcase');
+            function select(category) {
+                for (const card of cards) card.hidden = !card.classList.contains(category);
+                for (const button of buttons) button.setAttribute('aria-pressed', String(button.dataset.category === category));
+                tours.hidden = category !== 'all' && category !== 'bucatarie';
+                gallery.classList.toggle('category-selected', category !== 'all');
+            }
+            for (const button of buttons) button.addEventListener('click', () => select(button.dataset.category));
+            select('all');
+        })();
+    </script>
 </body><!-- End of .page_wrapper -->
 </html>
 
